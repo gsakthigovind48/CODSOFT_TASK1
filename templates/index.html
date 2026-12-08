@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud File Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>☁ Cloud File Storage</h1>
+        <p>Upload and manage your files securely</p>
+    </header>
+
+    <main>
+        <section class="upload-box">
+            <h2>Upload Your File</h2>
+
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" required>
+                <button type="submit">Upload File</button>
+            </form>
+            <p>Maximum file size: 10 MB</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <section class="files">
+            <h2>Your Stored Files</h2>
+
+            {% if files %}
+                {% for file in files %}
+                <div class="file-item">
+                    <span>📄 {{ file.display_name }} ({{ file.size }} KB)</span>
+
+                    <div class="actions">
+                        <a href="{{ url_for('view_file', key=file.name) }}">View</a>
+                        <a href="{{ url_for('download', key=file.name) }}">Download</a>
+
+                        <form action="{{ url_for('delete', key=file.name) }}" method="POST">
+                            <button type="submit" class="delete-btn">Delete</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No files available yet.</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <footer>
+        <p>Cloud Computing Internship – Task 1</p>
+    </footer>
+
+</body>
+</html>
